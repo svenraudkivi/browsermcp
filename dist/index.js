@@ -31,7 +31,7 @@ var MESSAGE_RESPONSE_TYPE = "messageResponse";
 
 // ../../packages-r2r/messaging/src/ws/sender.ts
 function createSocketMessageSender(ws) {
-  async function sendSocketMessage(type2, payload, options = { timeoutMs: 12e4 }) {
+  async function sendSocketMessage(type2, payload, options = { timeoutMs: 3e5 }) {
     const { timeoutMs } = options;
     const id = generateId();
     const message = { id, type: type2, payload };
@@ -122,7 +122,7 @@ var Context = class {
   hasWs() {
     return !!this._ws;
   }
-  async sendSocketMessage(type2, payload, options = { timeoutMs: 12e4 }) {
+  async sendSocketMessage(type2, payload, options = { timeoutMs: 3e5 }) {
     const { sendSocketMessage } = createSocketMessageSender(
       this.ws
     );
